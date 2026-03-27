@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<style>
+    table{
+        border-collapse: collapse;
+        margin-top: 20px;
+    }
+    td{
+        border: 1px solid black;
+        padding: 10px;
+        text-align: center;
+    }
+</style>
+<body>
+    <input type="number" placeholder="Enter First digit" id="valOne">
+    <input type="number" placeholder="Enter First digit" id="valTwo">
+    <select name="" id="calculation">
+        <option value="*">MULTIPLICATION</option>
+        <option value="+">ADD</option>
+        <option value="-">SUBTRACT</option>
+        <option value="/">DIVIDE</option>
+    </select>
+
+    <button onclick="show()">Make the Table</button>
+    <div id="tableOutput"></div>
+</body>
+<script>
+    function show(){
+        const row = Number(valOne.value);
+        const column = Number(valTwo.value);
+        if( row == '' || column == ''){
+            alert('please complete the empty space')
+        }
+        else{
+            let output = '<table>';
+            for(b=1; b<=row; b++){
+                output += '<tr>' 
+                for(a=1; a<=column; a++){
+                    if( calculation.value === '*'){
+                        let multiply = a * b;
+                        output += `<td>${a} x ${b} = ${multiply}</td>`
+                    }
+                    else if( calculation.value === '+'){
+                        let add = a + b;
+                        output += `<td>${a} + ${b} = ${add}</td>`
+                    }
+                    else if( calculation.value === '-'){
+                        let subtract = a - b;
+                        output += `<td>${a} - ${b} = ${subtract}</td>`
+                    }
+                    else if( calculation.value === '/'){
+                        let divide = a / b;
+                        output += `<td>${a} / ${b} = ${divide}</td>`
+                    }
+                }
+                output += '</tr>';
+            }
+            output += '<table>';
+            tableOutput.innerHTML = output
+        }
+    }
+</script>
+</html>

@@ -1,0 +1,390 @@
+:root {
+    --soft-purple: #dfc9e8;
+    --soft-blue: #c8dff0;
+    --soft-green: #c9e8d6;
+    --soft-peach: #f0d9cc;
+    --text-dark: #2d2d2d;
+    --text-light: #5a5a5a;
+    --border-soft: #e8ddf0;
+    --shadow-soft: rgba(150, 120, 160, 0.1);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    width: 100%;
+    min-height: 100vh;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background: linear-gradient(135deg, #faf7ff 0%, #f5f0ff 50%, #f0f5ff 100%);
+    color: var(--text-dark);
+    line-height: 1.6;
+}
+
+body {
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    min-height: 100vh;
+}
+
+body > input,
+body > select,
+body > button,
+body > div {
+    width: 100%;
+    max-width: 600px;
+}
+
+input[type="number"],
+input[type="text"],
+select {
+    width: 100%;
+    padding: 13px 16px;
+    margin: 12px 0;
+    border: 2px solid var(--border-soft);
+    border-radius: 12px;
+    background-color: rgba(255, 255, 255, 0.95);
+    color: var(--text-dark);
+    font-size: 15px;
+    font-family: inherit;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+input::placeholder {
+    color: #b0a0c0;
+}
+
+input:focus,
+select:focus {
+    outline: none;
+    border-color: var(--soft-purple);
+    box-shadow: 0 0 0 4px rgba(223, 201, 232, 0.2);
+    background-color: white;
+}
+
+input:hover,
+select:hover {
+    border-color: var(--soft-blue);
+    box-shadow: 0 4px 12px var(--shadow-soft);
+}
+
+select {
+    cursor: pointer;
+    appearance: none;
+    background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232d2d2d' stroke-width='2.5'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+    background-repeat: no-repeat;
+    background-position: right 12px center;
+    background-size: 20px;
+    padding-right: 40px;
+}
+
+select option {
+    color: var(--text-dark);
+    background-color: #ffffff;
+    padding: 10px;
+}
+
+button {
+    width: 100%;
+    padding: 14px 20px;
+    margin: 20px 0;
+    border: none;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #dfc9e8 0%, #c8dff0 100%);
+    color: white;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 4px 15px var(--shadow-soft);
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+}
+
+button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(223, 201, 232, 0.25);
+}
+
+button:active {
+    transform: translateY(-1px);
+    box-shadow: 0 2px 10px var(--shadow-soft);
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 30px;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 16px var(--shadow-soft);
+    background-color: white;
+}
+
+td {
+    border: 1px solid var(--border-soft);
+    padding: 14px 12px;
+    text-align: center;
+    font-size: 14px;
+    transition: all 0.2s ease;
+}
+
+tr:nth-child(odd) td {
+    background-color: rgba(223, 201, 232, 0.08);
+}
+
+tr:nth-child(even) td {
+    background-color: rgba(200, 223, 240, 0.08);
+}
+
+tr:hover td {
+    background-color: rgba(223, 201, 232, 0.15);
+    font-weight: 500;
+}
+
+#tableOutput {
+    margin-top: 20px;
+    padding: 20px;
+    background-color: rgba(255, 255, 255, 0.85);
+    border-radius: 12px;
+    border: 2px solid var(--border-soft);
+    min-height: 50px;
+    word-wrap: break-word;
+    box-shadow: 0 2px 12px var(--shadow-soft);
+}
+
+@media (max-width: 480px) {
+    body {
+        padding: 15px;
+    }
+
+    input[type="number"],
+    input[type="text"],
+    select {
+        padding: 11px 12px;
+        margin: 10px 0;
+        font-size: 14px;
+    }
+
+    button {
+        padding: 12px 16px;
+        margin: 15px 0;
+        font-size: 14px;
+    }
+
+    td {
+        padding: 10px 8px;
+        font-size: 12px;
+    }
+
+    table {
+        margin-top: 20px;
+    }
+
+    #tableOutput {
+        padding: 15px;
+        margin-top: 15px;
+        font-size: 13px;
+    }
+}
+
+@media (min-width: 481px) and (max-width: 767px) {
+    body {
+        padding: 20px;
+    }
+
+    input[type="number"],
+    input[type="text"],
+    select {
+        padding: 12px 14px;
+        margin: 11px 0;
+        font-size: 15px;
+    }
+
+    button {
+        padding: 13px 20px;
+        margin: 18px 0;
+        font-size: 15px;
+    }
+
+    td {
+        padding: 12px 10px;
+        font-size: 13px;
+    }
+
+    #tableOutput {
+        padding: 18px;
+        margin-top: 20px;
+        font-size: 14px;
+    }
+}
+
+@media (min-width: 768px) {
+    body {
+        padding: 40px 20px;
+    }
+
+    body > input,
+    body > select,
+    body > button,
+    body > div {
+        max-width: 700px;
+    }
+
+    input[type="number"],
+    input[type="text"],
+    select {
+        padding: 14px 18px;
+        margin: 15px 0;
+        font-size: 16px;
+    }
+
+    button {
+        padding: 16px 24px;
+        margin: 25px 0;
+        font-size: 17px;
+    }
+
+    td {
+        padding: 16px 14px;
+        font-size: 15px;
+    }
+
+    #tableOutput {
+        padding: 25px;
+        margin-top: 30px;
+        font-size: 15px;
+    }
+}
+
+@media (min-width: 1024px) {
+    body {
+        padding: 60px 20px;
+    }
+
+    body > input,
+    body > select,
+    body > button,
+    body > div {
+        max-width: 800px;
+    }
+
+    input[type="number"],
+    input[type="text"],
+    select {
+        padding: 15px 20px;
+        margin: 18px 0;
+        font-size: 16px;
+    }
+
+    button {
+        padding: 18px 28px;
+        margin: 30px 0;
+        font-size: 18px;
+    }
+
+    td {
+        padding: 18px 16px;
+        font-size: 16px;
+    }
+
+    table {
+        margin-top: 40px;
+    }
+
+    #tableOutput {
+        padding: 30px;
+        margin-top: 40px;
+        font-size: 16px;
+    }
+}
+
+@media (min-width: 1440px) {
+    body {
+        padding: 80px 40px;
+    }
+
+    body > input,
+    body > select,
+    body > button,
+    body > div {
+        max-width: 900px;
+    }
+
+    input[type="number"],
+    input[type="text"],
+    select {
+        padding: 16px 22px;
+        margin: 20px 0;
+        font-size: 17px;
+    }
+
+    button {
+        padding: 20px 32px;
+        margin: 35px 0;
+        font-size: 19px;
+    }
+
+    td {
+        padding: 20px 18px;
+        font-size: 17px;
+    }
+
+    table {
+        margin-top: 50px;
+    }
+
+    #tableOutput {
+        padding: 35px;
+        margin-top: 50px;
+        font-size: 17px;
+    }
+}
+
+@media (min-width: 1920px) {
+    body {
+        padding: 100px 60px;
+    }
+
+    body > input,
+    body > select,
+    body > button,
+    body > div {
+        max-width: 1000px;
+    }
+
+    input[type="number"],
+    input[type="text"],
+    select {
+        padding: 18px 24px;
+        margin: 22px 0;
+        font-size: 18px;
+    }
+
+    button {
+        padding: 22px 36px;
+        margin: 40px 0;
+        font-size: 20px;
+    }
+
+    td {
+        padding: 22px 20px;
+        font-size: 18px;
+    }
+
+    table {
+        margin-top: 60px;
+    }
+
+    #tableOutput {
+        padding: 40px;
+        margin-top: 60px;
+        font-size: 18px;
+    }
+}
